@@ -12,6 +12,7 @@
   </head>
 
   <body>
+    <!-- Header -->
     <header class="header">
       <div class="header__navbar">
         <div class="header__logo">
@@ -19,52 +20,107 @@
             Schüler App
           </a>
         </div>
+
+        <nav class="header__nav">
+          <ul class="header__nav-list">
+            <li class="nav__list-item">
+              <a href="#" class="nav__list-link">Fächer</a>
+            </li>
+
+            <li class="nav__list-item">
+              <a href="#" class="nav__list-link">Stundenplan</a>
+            </li>
+          </ul>
+
+          <ul class="header__user-nav" id="guest_nav">
+            <li class="user-nav__item">
+              <button class="user-nav__button" id="login_btn">
+                Anmelden
+              </button>
+            </li>
+
+            <li class="user-nav__item">
+              <button class="user-nav__button" id="register_btn">
+                Registrieren
+              </button>
+            </li>
+          </ul>
+        </nav>
       </div>
     </header>
 
-   
-      <main class="main dashboard">
-  <h1 class="dashboard__title">Was möchtest du machen?</h1>
+    <!-- Hauptbereich -->
+    <main class="main dashboard">
+      <h1 class="dashboard__title">Was möchtest du machen?</h1>
 
-  <div class="dashboard__grid">
+      <div class="dashboard__grid">
 
-    <a href="#" class="dashboard__card">
-      <span class="dashboard__icon">🧮</span>
-      <h2>Taschenrechner</h2>
-      <p>Rechnen und Ergebnisse berechnen</p>
-    </a>
+        <!-- Taschenrechner -->
+        <a href="calculator.html" class="dashboard__card">
+          <span class="dashboard__icon">🧮</span>
+          <h2>Taschenrechner</h2>
+          <p>Rechnen und Ergebnisse berechnen</p>
+        </a>
 
-    <a href="#" class="dashboard__card">
-      <span class="dashboard__icon">📚</span>
-      <h2>Formelsammlung</h2>
-      <p>Wichtige Formeln für deine Fächer</p>
-    </a>
+        <!-- Formelsammlung -->
+        <a href="#" class="dashboard__card">
+          <span class="dashboard__icon">📚</span>
+          <h2>Formelsammlung</h2>
+          <p>Wichtige Formeln für deine Fächer</p>
+        </a>
 
-    <a href="#" class="dashboard__card">
-      <span class="dashboard__icon">📝</span>
-      <h2>Notizen</h2>
-      <p>Eigene Notizen erstellen</p>
-    </a>
+        <!-- Notizen -->
+        <a href="#" class="dashboard__card">
+          <span class="dashboard__icon">📝</span>
+          <h2>Notizen</h2>
+          <p>Eigene Notizen erstellen</p>
+        </a>
 
-    <a href="#" class="dashboard__card">
-      <span class="dashboard__icon">📅</span>
-      <h2>Stundenplan</h2>
-      <p>Deinen Stundenplan anzeigen</p>
-    </a>
+        <!-- Stundenplan -->
+        <a href="#" class="dashboard__card">
+          <span class="dashboard__icon">📅</span>
+          <h2>Stundenplan</h2>
+          <p>Deinen Stundenplan anzeigen</p>
+        </a>
 
-    <a href="#" class="dashboard__card">
-      <span class="dashboard__icon">✅</span>
-      <h2>Aufgaben</h2>
-      <p>Aufgaben und To-dos verwalten</p>
-    </a>
+        <!-- Aufgaben -->
+        <a href="#" class="dashboard__card">
+          <span class="dashboard__icon">✅</span>
+          <h2>Aufgaben</h2>
+          <p>Aufgaben und To-dos verwalten</p>
+        </a>
 
-    <a href="#" class="dashboard__card">
-      <span class="dashboard__icon">⏱️</span>
-      <h2>Lern-Timer</h2>
-      <p>Konzentriert lernen</p>
-    </a>
+        <!-- Lern-Timer -->
+        <a href="#" class="dashboard__card">
+          <span class="dashboard__icon">⏱️</span>
+          <h2>Lern-Timer</h2>
+          <p>Konzentriert lernen</p>
+        </a>
 
-  </div>
-</main>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer__inner">
+        <p class="footer__copyright">
+          &copy; 2026 Schüler App. Alle Rechte vorbehalten.
+        </p>
+
+        <ul class="footer__nav-list">
+          <li class="footer__nav-item">
+            <a href="#" class="footer__nav-link">Impressum</a>
+          </li>
+
+          <li class="footer__nav-item">
+            <a href="#" class="footer__nav-link">Datenschutz</a>
+          </li>
+
+          <li class="footer__nav-item">
+            <a href="#" class="footer__nav-link">Kontakt</a>
+          </li>
+        </ul>
+      </div>
+    </footer>
   </body>
 </html>

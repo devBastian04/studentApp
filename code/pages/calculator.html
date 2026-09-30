@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Schüler App – Taschenrechner</title>
+
+    <link rel="stylesheet" href="../src/style/helpers/reset.css" />
+    <link rel="stylesheet" href="../src/style/main.css" />
+    <link rel="stylesheet" href="../src/style/calculator.css" />
+  </head>
+
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="header__navbar">
+
+        <div class="header__logo">
+          <a href="../index.html" class="header__logo-link">
+            Schüler App
+          </a>
+        </div>
+
+        <nav class="header__nav">
+          <ul class="header__nav-list">
+            <li class="nav__list-item">
+              <a href="#" class="nav__list-link">Fächer</a>
+            </li>
+
+            <li class="nav__list-item">
+              <a href="#" class="nav__list-link">Stundenplan</a>
+            </li>
+          </ul>
+
+          <ul class="header__user-nav">
+            <li class="user-nav__item">
+              <button class="user-nav__button" id="login_btn">
+                Anmelden
+              </button>
+            </li>
+
+            <li class="user-nav__item">
+              <button class="user-nav__button" id="register_btn">
+                Registrieren
+              </button>
+            </li>
+          </ul>
+        </nav>
+
+      </div>
+    </header>
+
+    <!-- Taschenrechner -->
+    <main class="main calculator">
+
+      <h1 class="calculator__title">Taschenrechner</h1>
+
+      <div class="calculator__box">
+
+        <!-- Anzeige -->
+        <div class="calculator__display" id="calculator_display">
+          0
+        </div>
+
+        <!-- Tasten -->
+        <div class="calculator__buttons">
+
+          <button class="calculator__button">7</button>
+          <button class="calculator__button">8</button>
+          <button class="calculator__button">9</button>
+          <button class="calculator__button calculator__button--operator">÷</button>
+
+          <button class="calculator__button">4</button>
+          <button class="calculator__button">5</button>
+          <button class="calculator__button">6</button>
+          <button class="calculator__button calculator__button--operator">×</button>
+
+          <button class="calculator__button">1</button>
+          <button class="calculator__button">2</button>
+          <button class="calculator__button">3</button>
+          <button class="calculator__button calculator__button--operator">−</button>
+
+          <button class="calculator__button">0</button>
+          <button class="calculator__button">,</button>
+          <button class="calculator__button calculator__button--equals">=</button>
+          <button class="calculator__button calculator__button--operator">+</button>
+
+          <button class="calculator__button calculator__button--clear">
+            C
+          </button>
+
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer__inner">
+
+        <p class="footer__copyright">
+          &copy; 2026 Schüler App. Alle Rechte vorbehalten.
+        </p>
+
+        <ul class="footer__nav-list">
+          <li class="footer__nav-item">
+            <a href="#" class="footer__nav-link">Impressum</a>
+          </li>
+
+          <li class="footer__nav-item">
+            <a href="#" class="footer__nav-link">Datenschutz</a>
+          </li>
+
+          <li class="footer__nav-item">
+            <a href="#" class="footer__nav-link">Kontakt</a>
+          </li>
+        </ul>
+
+      </div>
+    </footer>
+
+  </body>
+</html>
