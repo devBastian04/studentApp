@@ -1,127 +1,89 @@
-<!doctype html> 
-<html lang="de"> 
-  <head> 
-    <meta charset="UTF-8" /> 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /> 
- 
-    <title>Schüler App – Taschenrechner</title> 
- 
-    <link rel="stylesheet" href="../src/style/helpers/reset.css" /> 
-    <link rel="stylesheet" href="../src/style/main.css" /> 
-    <link rel="stylesheet" href="../src/style/calculator.css" /> 
-  </head> 
- 
-  <body> 
-    <!-- Header --> 
-    <header class="header"> 
-      <div class="header__navbar"> 
- 
-        <div class="header__logo"> 
-          <a href="../index.html" class="header__logo-link"> 
-            Schüler App 
-          </a> 
-        </div> 
- 
-        <nav class="header__nav"> 
-          <ul class="header__nav-list"> 
-            <li class="nav__list-item"> 
-              <a href="#" class="nav__list-link">Fächer</a> 
-            </li> 
- 
-            <li class="nav__list-item"> 
-              <a href="#" class="nav__list-link">Stundenplan</a> 
-            </li> 
-          </ul> 
- 
-          <ul class="header__user-nav"> 
-            <li class="user-nav__item"> 
-              <button class="user-nav__button" id="login_btn"> 
-                Anmelden 
-              </button> 
-            </li> 
- 
-            <li class="user-nav__item"> 
-              <button class="user-nav__button" id="register_btn"> 
-                Registrieren 
-              </button> 
-            </li> 
-          </ul> 
-        </nav> 
- 
-      </div> 
-    </header> 
- 
-    <!-- Taschenrechner --> 
-    <main class="main calculator"> 
- 
-      <h1 class="calculator__title">Taschenrechner</h1> 
- 
-      <div class="calculator__box"> 
- 
-        <!-- Anzeige --> 
-        <div class="calculator__display" id="calculator_display"> 
-          0 
-        </div> 
- 
-        <!-- Tasten --> 
-        <div class="calculator__buttons"> 
- 
-          <button class="calculator__button">7</button> 
-          <button class="calculator__button">8</button> 
-          <button class="calculator__button">9</button> 
-          <button class="calculator__button calculator__button--operator">÷</button> 
- 
-          <button class="calculator__button">4</button> 
-          <button class="calculator__button">5</button> 
-          <button class="calculator__button">6</button> 
-          <button class="calculator__button calculator__button--operator">×</button> 
- 
-          <button class="calculator__button">1</button> 
-          <button class="calculator__button">2</button> 
-          <button class="calculator__button">3</button> 
-          <button class="calculator__button calculator__button--operator">−</button> 
- 
-          <button class="calculator__button">0</button> 
-          <button class="calculator__button">,</button> 
-          <button class="calculator__button calculator__button--equals">=</button> 
-          <button class="calculator__button calculator__button--operator">+</button> 
- 
-          <button class="calculator__button calculator__button--clear"> 
-            C 
-          </button> 
- 
-        </div> 
-      </div> 
- 
-    </main> 
- 
-    <!-- Footer --> 
-    <footer class="footer"> 
-      <div class="footer__inner"> 
- 
-        <p class="footer__copyright"> 
-          &copy; 2026 Schüler App. Alle Rechte vorbehalten. 
-        </p> 
- 
-        <ul class="footer__nav-list"> 
-          <li class="footer__nav-item"> 
-            <a href="#" class="footer__nav-link">Impressum</a> 
-          </li> 
- 
-          <li class="footer__nav-item"> 
-            <a href="#" class="footer__nav-link">Datenschutz</a> 
-          </li> 
- 
-          <li class="footer__nav-item"> 
-            <a href="#" class="footer__nav-link">Kontakt</a> 
-          </li> 
-        </ul> 
- 
-      </div> 
-    </footer>
 
-    <!-- JavaScript -->
-    <script src="../src/js/script.js"></script>
- 
-  </body> 
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#000000">
+  <title>Wissenschaftlicher Taschenrechner</title>
+
+  <link rel="stylesheet" href="../src/style/helpers/reset.css">
+  <link rel="stylesheet" href="../src/style/main.css">
+  <link rel="stylesheet" href="../src/style/calculator.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/mathjs@14.8.1/lib/browser/math.js"></script>
+  <script src="../src/js/script.js" defer></script>
+</head>
+
+<body class="calculator-page">
+  <main class="calculator">
+    <section class="calculator-display">
+      <div class="display-top">
+        <span id="angle-mode">DEG</span>
+        <span id="memory-indicator"></span>
+      </div>
+
+      <div id="calculator-expression" class="calculator-expression"></div>
+      <div id="calculator-display" class="calculator-result">0</div>
+    </section>
+
+    <section class="calculator-keys" aria-label="Wissenschaftlicher Taschenrechner">
+
+      <button class="key scientific" data-action="parenthesis" data-value="(">(</button>
+      <button class="key scientific" data-action="parenthesis" data-value=")">)</button>
+      <button class="key scientific" data-action="memory-clear">mc</button>
+      <button class="key scientific" data-action="memory-add">m+</button>
+      <button class="key scientific" data-action="memory-subtract">m-</button>
+      <button class="key scientific" data-action="memory-recall">mr</button>
+      <button class="key function" data-action="clear">AC</button>
+      <button class="key function" data-action="sign">+/−</button>
+      <button class="key function" data-action="percent">%</button>
+      <button class="key operator" data-value="÷">÷</button>
+
+      <button class="key scientific" data-action="second">2nd</button>
+      <button class="key scientific" data-action="square">x²</button>
+      <button class="key scientific" data-action="cube">x³</button>
+      <button class="key scientific" data-action="power">xʸ</button>
+      <button class="key scientific" data-action="exp">eˣ</button>
+      <button class="key scientific" data-action="ten-power">10ˣ</button>
+      <button class="key number" data-value="7">7</button>
+      <button class="key number" data-value="8">8</button>
+      <button class="key number" data-value="9">9</button>
+      <button class="key operator" data-value="×">×</button>
+
+      <button class="key scientific" data-action="reciprocal">¹⁄ₓ</button>
+      <button class="key scientific" data-action="sqrt">²√x</button>
+      <button class="key scientific" data-action="cbrt">³√x</button>
+      <button class="key scientific" data-action="yroot">ʸ√x</button>
+      <button class="key scientific" data-action="ln">ln</button>
+      <button class="key scientific" data-action="log">log₁₀</button>
+      <button class="key number" data-value="4">4</button>
+      <button class="key number" data-value="5">5</button>
+      <button class="key number" data-value="6">6</button>
+      <button class="key operator" data-value="−">−</button>
+
+      <button class="key scientific" data-action="factorial">x!</button>
+      <button class="key scientific" data-action="sin">sin</button>
+      <button class="key scientific" data-action="cos">cos</button>
+      <button class="key scientific" data-action="tan">tan</button>
+      <button class="key scientific" data-action="constant-e">e</button>
+      <button class="key scientific" data-action="ee">EE</button>
+      <button class="key number" data-value="1">1</button>
+      <button class="key number" data-value="2">2</button>
+      <button class="key number" data-value="3">3</button>
+      <button class="key operator" data-value="+">+</button>
+
+      <button class="key scientific" data-action="angle">Rad</button>
+      <button class="key scientific" data-action="sinh">sinh</button>
+      <button class="key scientific" data-action="cosh">cosh</button>
+      <button class="key scientific" data-action="tanh">tanh</button>
+      <button class="key scientific" data-action="constant-pi">π</button>
+      <button class="key scientific" data-action="ans">Ans</button>
+      <button class="key number zero" data-value="0">0</button>
+      <button class="key number" data-action="decimal">,</button>
+      <button class="key operator equals" data-action="equals">=</button>
+
+    </section>
+  </main>
+</body>
 </html>
