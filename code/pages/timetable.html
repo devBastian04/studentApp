@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stundenplan | Schüler App</title>
+
+    <link rel="stylesheet" href="../src/style/helpers/reset.css">
+    <link rel="stylesheet" href="../src/style/main.css">
+    <link rel="stylesheet" href="../src/style/timetable.css">
+
+    <script src="../src/js/timetable.js" defer></script>
+</head>
+<body>
+
+    <header class="timetable-header">
+        <a href="../index.html" class="back-link">← Startseite</a>
+        <div>
+            <h1>Mein Stundenplan</h1>
+            <p>Plane deine Schulwoche</p>
+        </div>
+    </header>
+
+    <main class="timetable-main">
+
+        <section class="timetable-intro">
+            <div>
+                <h2>Deine Schulwoche</h2>
+                <p>Wähle für jede Stunde das passende Fach aus.</p>
+            </div>
+            <button id="resetTimetable" class="reset-button">
+                Zurücksetzen
+            </button>
+        </section>
+
+        <div class="timetable-scroll">
+            <div class="timetable-grid" id="timetableGrid">
+
+                <div class="day-column" data-day="Montag">
+                    <h3>Montag</h3>
+                </div>
+
+                <div class="day-column" data-day="Dienstag">
+                    <h3>Dienstag</h3>
+                </div>
+
+                <div class="day-column" data-day="Mittwoch">
+                    <h3>Mittwoch</h3>
+                </div>
+
+                <div class="day-column" data-day="Donnerstag">
+                    <h3>Donnerstag</h3>
+                </div>
+
+                <div class="day-column" data-day="Freitag">
+                    <h3>Freitag</h3>
+                </div>
+
+            </div>
+        </div>
+
+        <p class="save-status" id="saveStatus">
+            Deine Änderungen werden automatisch gespeichert.
+        </p>
+
+        <section class="subject-section">
+            <h2>Eigene Fächer hinzufügen</h2>
+            <p>Hier kannst du weitere Fächer ergänzen.</p>
+
+            <div class="add-subject">
+                <input
+                    type="text"
+                    id="newSubject"
+                    placeholder="Name des Fachs eingeben"
+                    maxlength="30"
+                >
+                <button id="addSubject">+ Fach hinzufügen</button>
+            </div>
+            <div id="customSubjectsList" class="custom-subjects-list"></div>
+        </section>
+
+    </main>
+
+</body>
+</html>

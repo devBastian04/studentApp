@@ -1,95 +1,78 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="de">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Schüler App</title>
-    <!-- STYLE / CSS -->
-    <link rel="stylesheet" href="./src/style/helpers/reset.css" />
-    <link rel="stylesheet" href="./src/style/main.css" />
-    <link rel="stylesheet" href="./src/style/home.css" />
-  </head>
-  <body>
+
+    <link rel="stylesheet" href="./src/style/helpers/reset.css">
+    <link rel="stylesheet" href="./src/style/main.css">
+    <link rel="stylesheet" href="./src/style/home.css">
+</head>
+
+<body>
+
     <header class="header">
-      <div class="header__navbar">
-        <div class="header__logo">
-          <a href="/" class="header__logo-link">Schüler App</a>
+        <div class="container">
+            <a href="./index.html" class="logo">Schüler App</a>
         </div>
-
-        <nav class="header__nav">
-          <ul class="header__nav-list">
-            <li class="nav__list-item">
-              <a href="/faecher" class="nav__list-link">Fächer</a>
-            </li>
-            <li class="nav__list-item">
-              <a href="/stundenplan" class="nav__list-link">Stundenplan</a>
-            </li>
-          </ul>
-
-          <ul class="header__user-nav" id="guest_nav">
-            <li class="user-nav__item">
-              <button class="user-nav__button" id="login_btn">Anmelden</button>
-            </li>
-            <li class="user-nav__item">
-              <button class="user-nav__button" id="register_btn">
-                Registrieren
-              </button>
-            </li>
-          </ul>
-
-          <ul class="header__user-nav" id="user_nav" hidden>
-            <li class="user-nav__item">
-              <a href="/profil" class="user-nav__link" id="profile_link"
-                >Profil</a
-              >
-            </li>
-            <li class="user-nav__item">
-              <button class="user-nav__button" id="logout_btn">Abmelden</button>
-            </li>
-          </ul>
-        </nav>
-      </div>
     </header>
 
-   <main class="main home-main">
-  <section class="home-hero">
-    <h1 class="home-hero__title">Willkommen bei Schüler App</h1>
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>Willkommen bei Schüler App</h1>
 
-    <p class="home-hero__subtitle">
-      Alles für deinen Schulalltag an einem Ort.
-    </p>
+                <p>
+                    Alles für deinen Schulalltag an einem Ort.
+                </p>
 
-    <a href="pages/dashboard.html" class="home-hero__cta">
-  Jetzt starten
-</a>
-  </section>
-</main>
+                <a href="./pages/dashboard.html" class="btn">
+                    Jetzt starten
+                </a>
+            </div>
+        </section>
 
-    <footer class="footer home-footer">
-      <div class="footer__inner">
-        <p class="footer__copyright">
-          &copy; 2026 Schüler App. Alle Rechte vorbehalten.
-        </p>
+        <section class="features">
+            <div class="container">
+                <h2>Deine Werkzeuge für die Schule</h2>
 
-        <ul class="footer__nav-list">
-          <li class="footer__nav-item">
-            <a href="pages/impressum.html" class="footer__nav-link"
-              >Impressum</a
-            >
-          </li>
-          <li class="footer__nav-item">
-            <a href="pages/datenschutz.html" class="footer__nav-link"
-              >Datenschutz</a
-            >
-          </li>
-          <li class="footer__nav-item">
-            <a href="pages/kontakt.html" class="footer__nav-link">Kontakt</a>
-          </li>
-        </ul>
-      </div>
+                <div class="feature-grid">
+
+                    <a href="./pages/calculator.html" class="feature-card">
+                        <span>🧮</span>
+                        <h3>Taschenrechner</h3>
+                        <p>Rechne schnell und einfach.</p>
+                    </a>
+
+                    <a href="./pages/timetable.html" class="feature-card">
+                        <span>📅</span>
+                        <h3>Stundenplan</h3>
+                        <p>Erstelle deinen eigenen Stundenplan.</p>
+                    </a>
+
+                    <a href="./pages/formulas.html" class="feature-card">
+                        <span>📚</span>
+                        <h3>Formelsammlung</h3>
+                        <p>Wichtige Formeln auf einen Blick.</p>
+                    </a>
+
+                    <a href="./pages/notes.html" class="feature-card">
+                        <span>📝</span>
+                        <h3>Notizen</h3>
+                        <p>Speichere deine Schulnotizen.</p>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 Schüler App</p>
     </footer>
 
-    <!-- Script -->
-    <script src="src/js/script.js"></script>
-  </body>
+</body>
 </html>
