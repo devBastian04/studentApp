@@ -17,7 +17,7 @@
 }
 
 .calculator-shell {
-  width: min(100%, 1120px);
+  width: min(100%, 1250px);
   margin: 0 auto;
 }
 
@@ -35,6 +35,10 @@
   text-decoration: none;
   font-size: 15px;
   white-space: nowrap;
+}
+
+.header-title {
+  text-align: center;
 }
 
 .calculator-header h1 {
@@ -70,8 +74,10 @@
   box-shadow: 0 0 12px #4ade80;
 }
 
+/* Anzeige */
+
 .calculator-display {
-  min-height: 176px;
+  min-height: 175px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -119,6 +125,8 @@
   text-align: right;
 }
 
+/* Tastenbereich */
+
 .calculator-tools {
   padding: 18px;
   border: 1px solid #202d45;
@@ -144,21 +152,39 @@
   letter-spacing: 0;
 }
 
+/* Linke und rechte Tastengruppe */
+
 .calculator-keys {
   display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-columns: 1.15fr 1fr;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.scientific-keys {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.number-keys {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(5, minmax(60px, 1fr));
   gap: 9px;
 }
 
+/* Allgemeine Tasten */
+
 .key {
   min-width: 0;
-  min-height: 61px;
+  min-height: 55px;
   padding: 8px 4px;
   border: 1px solid transparent;
   border-radius: 13px;
   color: #edf2ff;
   background: #202b3e;
-  font-size: clamp(14px, 1.8vw, 19px);
+  font-size: clamp(13px, 1.5vw, 18px);
   font-weight: 600;
   cursor: pointer;
   touch-action: manipulation;
@@ -185,7 +211,7 @@
 .key-number {
   color: #ffffff;
   background: #2b3a52;
-  font-size: 22px;
+  font-size: clamp(19px, 2vw, 25px);
 }
 
 .key-operator {
@@ -216,13 +242,13 @@
   background: #a4c4ff;
 }
 
-.calculator-footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 15px 4px 5px;
-  color: #647796;
-  font-size: 11px;
+.number-keys .key {
+  min-height: 62px;
+  font-size: clamp(18px, 2vw, 24px);
+}
+
+.number-keys .key-zero {
+  grid-column: span 2;
 }
 
 /* Bruch-Fenster */
@@ -336,7 +362,7 @@
   background: #78a8ff;
 }
 
-/* iPad hochkant und kleinere Tablets */
+/* Tablet und iPad hochkant */
 
 @media (max-width: 850px) {
   .calculator-page {
@@ -344,16 +370,19 @@
   }
 
   .calculator-keys {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 8px;
+    grid-template-columns: 1fr;
   }
 
-  .key {
+  .scientific-keys .key {
+    min-height: 52px;
+  }
+
+  .number-keys .key {
     min-height: 58px;
   }
 }
 
-/* Smartphones */
+/* Smartphone */
 
 @media (max-width: 520px) {
   .calculator-page {
@@ -365,11 +394,15 @@
   }
 
   .calculator-header h1 {
-    font-size: 18px;
+    font-size: 17px;
   }
 
   .back-link {
     font-size: 12px;
+  }
+
+  .header-status {
+    font-size: 11px;
   }
 
   .calculator-display {
@@ -387,19 +420,22 @@
     font-size: 9px;
   }
 
-  .calculator-keys {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  .scientific-keys {
+    gap: 6px;
+  }
+
+  .number-keys {
     gap: 7px;
   }
 
-  .key {
-    min-height: 53px;
-    border-radius: 11px;
-    font-size: 15px;
+  .scientific-keys .key {
+    min-height: 48px;
+    font-size: 13px;
   }
 
-  .key-number {
-    font-size: 20px;
+  .number-keys .key {
+    min-height: 53px;
+    font-size: 19px;
   }
 
   .calculator-footer {
@@ -407,20 +443,27 @@
   }
 }
 
+/* iPad und andere Geräte im Querformat */
+
 @media (orientation: landscape) and (min-width: 851px) {
   .calculator-shell {
-    max-width: 1120px;
+    max-width: 1250px;
   }
 
   .calculator-display {
     min-height: 145px;
   }
 
-  .key {
-    min-height: 54px;
+  .calculator-keys {
+    grid-template-columns: 1.15fr 1fr;
+  }
+
+  .scientific-keys .key,
+  .number-keys .key {
+    min-height: 52px;
   }
 
   .calculator-keys {
-    gap: 8px;
+    gap: 12px;
   }
 }

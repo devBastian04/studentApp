@@ -18,8 +18,7 @@ function cleanExpression(value) {
     .replace(/×/g, "*")
     .replace(/÷/g, "/")
     .replace(/−/g, "-")
-    .replace(/,/g, ".")
-    .replace(/\bAns\b/g, "Ans");
+    .replace(/,/g, ".");
 }
 
 function createScope() {
@@ -53,8 +52,11 @@ function createScope() {
 function calculate(value) {
   if (!value.trim()) return 0;
 
-  const prepared = cleanExpression(value);
-  return math.evaluate(prepared, createScope());
+  if (typeof math === "undefined") {
+    throw new Error("Mathematik-Bibliothek nicht geladen");
+  }
+
+  return math.evaluate(cleanExpression(value), createScope());
 }
 
 function formatNumber(value) {
@@ -110,8 +112,8 @@ function insert(value) {
 
 function clearAll() {
   expression = "";
-  messageDisplay.textContent = "Gelöscht";
   updateDisplay();
+  messageDisplay.textContent = "Gelöscht";
 }
 
 function backspace() {
@@ -125,6 +127,7 @@ function toggleSign() {
   } else {
     expression = `-(${expression})`;
   }
+
   updateDisplay();
 }
 
@@ -140,12 +143,11 @@ function calculateResult() {
 
     lastAnswer = result;
     expression = String(result);
-    resultDisplay.textContent = formatNumber(result);
-    expressionDisplay.textContent = "Ergebnis";
-    messageDisplay.textContent = "Berechnet";
+
     updateDisplay();
     expressionDisplay.textContent = "Ergebnis";
-  } catch (error) {
+    messageDisplay.textContent = "Berechnet";
+  } catch {
     resultDisplay.textContent = "Fehler";
     messageDisplay.textContent = "Bitte Eingabe prüfen";
   }
@@ -154,6 +156,7 @@ function calculateResult() {
 function toggleAngleMode() {
   angleMode = angleMode === "DEG" ? "RAD" : "DEG";
   updateDisplay();
+
   messageDisplay.textContent =
     angleMode === "DEG" ? "Grad-Modus" : "Bogenmaß-Modus";
 }
@@ -161,15 +164,17 @@ function toggleAngleMode() {
 function toggleSecondMode() {
   secondMode = !secondMode;
 
-  document.querySelectorAll('[data-action="sin"], [data-action="cos"], [data-action="tan"]')
-    .forEach(button => {
-      const normal = button.dataset.action;
-      const inverse = normal === "sin" ? "sin⁻¹"
-        : normal === "cos" ? "cos⁻¹"
-        : "tan⁻¹";
+  document.querySelectorAll(
+    '[data-action="sin"], [data-action="cos"], [data-action="tan"]'
+  ).forEach(button => {
+    const normal = button.dataset.action;
 
-      button.textContent = secondMode ? inverse : normal;
-    });
+    const inverse = normal === "sin" ? "sin⁻¹"
+      : normal === "cos" ? "cos⁻¹"
+      : "tan⁻¹";
+
+    button.textContent = secondMode ? inverse : normal;
+  });
 
   messageDisplay.textContent = secondMode
     ? "Zweitfunktionen aktiviert"
@@ -184,14 +189,6 @@ function insertTrigFunction(name) {
   insert(functionName + "(");
 }
 
-function getCurrentValue() {
-  try {
-    return calculate(expression);
-  } catch {
-    return null;
-  }
-}
-
 function memoryAction(action) {
   if (action === "memory-clear") {
     memory = 0;
@@ -199,6 +196,7 @@ function memoryAction(action) {
 
   if (action === "memory-recall") {
     insert(String(memory));
+    return;
   }
 
   if (action === "memory-add" || action === "memory-subtract") {
@@ -213,11 +211,23 @@ function memoryAction(action) {
   }
 
   updateDisplay();
-  messageDisplay.textContent = memory === 0 ? "Speicher leer" : "Speicher aktualisiert";
+  messageDisplay.textContent =
+    memory === 0 ? "Speicher leer" : "Speicher aktualisiert";
 }
+
+function getCurrentValue() {
+  try {
+    return calculate(expression);
+  } catch {
+    return null;
+  }
+}
+
+/* Bruch-Editor */
 
 function openFractionEditor() {
   const modal = document.getElementById("fraction-modal");
+
   modal.hidden = false;
 
   document.getElementById("fraction-numerator").value = "";
@@ -231,8 +241,13 @@ function closeFractionEditor() {
 }
 
 function insertFraction() {
-  const numerator = document.getElementById("fraction-numerator").value.trim();
-  const denominator = document.getElementById("fraction-denominator").value.trim();
+  const numerator = document
+    .getElementById("fraction-numerator")
+    .value.trim();
+
+  const denominator = document
+    .getElementById("fraction-denominator")
+    .value.trim();
 
   if (!numerator || !denominator) {
     messageDisplay.textContent = "Zähler und Nenner eingeben";
@@ -249,16 +264,21 @@ function insertFraction() {
     }
 
     expression += `((${top})/(${bottom}))`;
+
     closeFractionEditor();
     updateDisplay();
+
     messageDisplay.textContent = "Bruch eingefügt";
   } catch {
     messageDisplay.textContent = "Bruch bitte prüfen";
   }
 }
 
+/* Klicks auf die Tasten */
+
 keys.addEventListener("click", event => {
   const button = event.target.closest("button");
+
   if (!button) return;
 
   if (button.dataset.insert !== undefined) {
@@ -316,6 +336,8 @@ keys.addEventListener("click", event => {
   }
 });
 
+/* Bruch-Fenster */
+
 document.getElementById("fraction-close")
   .addEventListener("click", closeFractionEditor);
 
@@ -332,31 +354,51 @@ document.getElementById("fraction-modal")
     }
   });
 
+/* Tastatur-Unterstützung */
+
 document.addEventListener("keydown", event => {
+  if (
+    event.target instanceof HTMLInputElement ||
+    event.target instanceof HTMLTextAreaElement
+  ) {
+    return;
+  }
+
   if (event.key === "Enter" || event.key === "=") {
     event.preventDefault();
     calculateResult();
+    return;
   }
 
   if (event.key === "Escape") {
     clearAll();
     closeFractionEditor();
+    return;
   }
 
   if (event.key === "Backspace") {
     event.preventDefault();
     backspace();
+    return;
   }
 
   if (/^[0-9.]$/.test(event.key)) {
     insert(event.key);
+    return;
   }
 
-  if (event.key === "+") insert("+");
-  if (event.key === "-") insert("−");
-  if (event.key === "*") insert("×");
-  if (event.key === "/") insert("÷");
-  if (event.key === "(" || event.key === ")") insert(event.key);
+  const keyboardOperators = {
+    "+": "+",
+    "-": "−",
+    "*": "×",
+    "/": "÷",
+    "(": "(",
+    ")": ")"
+  };
+
+  if (keyboardOperators[event.key]) {
+    insert(keyboardOperators[event.key]);
+  }
 });
 
 updateDisplay();
