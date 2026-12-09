@@ -1,88 +1,38 @@
 
-const display = document.getElementById("calculator-display");
 const expressionDisplay = document.getElementById("calculator-expression");
-const angleDisplay = document.getElementById("angle-mode");
+const resultDisplay = document.getElementById("calculator-result");
+const messageDisplay = document.getElementById("calculator-message");
+const angleModeDisplay = document.getElementById("angle-mode");
 const memoryIndicator = document.getElementById("memory-indicator");
 
 let expression = "";
-let memory = 0;
 let lastAnswer = 0;
+let memory = 0;
 let angleMode = "DEG";
 let secondMode = false;
-let justCalculated = false;
 
-const superscripts = {
-  "0": "⁰", "1": "¹", "2": "²", "3": "³",
-  "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷",
-  "8": "⁸", "9": "⁹", "-": "⁻", "+": "⁺",
-  "(": "⁽", ")": "⁾", ".": "·"
-};
+const keys = document.getElementById("calculator-keys");
 
-function toSuperscript(value) {
-  return String(value).split("").map(char => superscripts[char] || char).join("");
-}
-
-// Wandelt die interne Rechnung in eine lesbare mathematische Anzeige um.
-function formatExpression(input) {
-  let result = input;
-
-  result = result.replace(/nthRoot\(\((.*?)\),\s*([^)]+)\)/g, (_, radicand, degree) => {
-    const d = degree.trim();
-    const rootSymbol = d === "2" ? "√" : d === "3" ? "∛" : `${toSuperscript(d)}√`;
-    return `${rootSymbol}(${radicand})`;
-  });
-
-  result = result.replace(/sqrt\((.*?)\)/g, "√($1)");
-  result = result.replace(/cbrt\((.*?)\)/g, "∛($1)");
-
-  result = result.replace(/\^(-?\d+(?:\.\d+)?)/g, (_, power) => toSuperscript(power));
-  result = result.replace(/\^\(([^()]*)\)/g, (_, power) => toSuperscript(`(${power})`));
-
-  result = result
-    .replace(/\*/g, "×")
-    .replace(/\//g, "÷")
-    .replace(/pi/g, "π")
-    .replace(/Ans/g, "Ans")
-    .replace(/,/g, ",");
-
-  return result;
-}
-
-function showResult(value) {
-  if (typeof value !== "number" || !Number.isFinite(value)) {
-    return "Fehler";
-  }
-
-  if (Math.abs(value) < 1e-12) value = 0;
-
-  return Number(value.toPrecision(12)).toString().replace(".", ",");
-}
-
-function toRadians(value) {
-  return angleMode === "DEG" ? value * Math.PI / 180 : value;
-}
-
-function fromRadians(value) {
-  return angleMode === "DEG" ? value * 180 / Math.PI : value;
-}
-
-function nthRoot(value, degree) {
-  if (degree === 0) throw new Error("Wurzelgrad darf nicht 0 sein");
-
-  if (value < 0) {
-    if (!Number.isInteger(degree) || Math.abs(degree % 2) !== 1) {
-      throw new Error("Keine reelle Lösung");
-    }
-
-    return -Math.pow(-value, 1 / degree);
-  }
-
-  return Math.pow(value, 1 / degree);
+function cleanExpression(value) {
+  return value
+    .replace(/×/g, "*")
+    .replace(/÷/g, "/")
+    .replace(/−/g, "-")
+    .replace(/,/g, ".")
+    .replace(/\bAns\b/g, "Ans");
 }
 
 function createScope() {
+  const toRadians = value =>
+    angleMode === "DEG" ? value * Math.PI / 180 : value;
+
+  const fromRadians = value =>
+    angleMode === "DEG" ? value * 180 / Math.PI : value;
+
   return {
     Ans: lastAnswer,
+    pi: Math.PI,
+    e: Math.E,
 
     sin: value => Math.sin(toRadians(value)),
     cos: value => Math.cos(toRadians(value)),
@@ -96,114 +46,76 @@ function createScope() {
     cosh: value => Math.cosh(value),
     tanh: value => Math.tanh(value),
 
-    asinh: value => Math.asinh(value),
-    acosh: value => Math.acosh(value),
-    atanh: value => Math.atanh(value),
-
-    ln: value => Math.log(value),
-    log: value => Math.log10(value),
-    sqrt: value => Math.sqrt(value),
-    cbrt: value => Math.cbrt(value),
-    nthRoot: nthRoot,
-
-    exp: value => Math.exp(value),
-    factorial: value => math.factorial(value)
+    nthRoot: (value, root) => math.nthRoot(value, root)
   };
 }
 
-function closeParentheses(input) {
-  let open = 0;
-  let close = 0;
+function calculate(value) {
+  if (!value.trim()) return 0;
 
-  for (const char of input) {
-    if (char === "(") open++;
-    if (char === ")") close++;
-  }
-
-  if (close > open) return input;
-
-  return input + ")".repeat(open - close);
+  const prepared = cleanExpression(value);
+  return math.evaluate(prepared, createScope());
 }
 
-function evaluateExpression(input) {
-  const completed = closeParentheses(input);
-  return math.evaluate(completed, createScope());
+function formatNumber(value) {
+  if (typeof value !== "number" || !Number.isFinite(value)) {
+    return String(value);
+  }
+
+  if (Math.abs(value) < 0.0000000001 && value !== 0) {
+    return value.toExponential(6).replace(".", ",");
+  }
+
+  return Number(value.toPrecision(11)).toLocaleString("de-DE", {
+    maximumFractionDigits: 10
+  });
 }
 
 function updateDisplay() {
-  angleDisplay.textContent = angleMode;
+  expressionDisplay.textContent = expression
+    .replace(/\*/g, "×")
+    .replace(/\//g, "÷")
+    .replace(/-/g, "−")
+    .replace(/\./g, ",");
+
+  angleModeDisplay.textContent = angleMode;
   memoryIndicator.textContent = memory !== 0 ? "M" : "";
 
-  expressionDisplay.textContent = formatExpression(expression);
-
   if (!expression) {
-    display.textContent = "0";
+    resultDisplay.textContent = "0";
+    messageDisplay.textContent = "Bereit";
     return;
   }
 
   try {
-    const result = evaluateExpression(expression);
-    display.textContent = showResult(Number(result));
+    const result = calculate(expression);
+
+    if (typeof result === "number" && Number.isFinite(result)) {
+      resultDisplay.textContent = formatNumber(result);
+      messageDisplay.textContent = "Ergebnis";
+    } else {
+      resultDisplay.textContent = String(result);
+      messageDisplay.textContent = "Ergebnis";
+    }
   } catch {
-    display.textContent = "…";
+    resultDisplay.textContent = "…";
+    messageDisplay.textContent = "Rechnung eingeben";
   }
 }
 
 function insert(value) {
-  if (justCalculated && /[0-9.(]/.test(value)) {
-    expression = "";
-  }
-
-  justCalculated = false;
   expression += value;
   updateDisplay();
 }
 
-function currentValue() {
-  if (!expression) return lastAnswer;
-
-  try {
-    return Number(evaluateExpression(expression));
-  } catch {
-    return lastAnswer;
-  }
-}
-
-function calculate() {
-  if (!expression) return;
-
-  try {
-    const result = Number(evaluateExpression(expression));
-
-    if (!Number.isFinite(result)) {
-      throw new Error("Ungültiges Ergebnis");
-    }
-
-    const oldExpression = expression;
-    lastAnswer = result;
-    expression = String(Number(result.toPrecision(12)));
-    justCalculated = true;
-
-    expressionDisplay.textContent = formatExpression(oldExpression);
-    display.textContent = showResult(result);
-  } catch {
-    display.textContent = "Fehler";
-  }
-}
-
-function applyUnaryFunction(name) {
-  if (!expression) expression = "Ans";
-
-  expression = `${name}(${expression})`;
-  justCalculated = false;
+function clearAll() {
+  expression = "";
+  messageDisplay.textContent = "Gelöscht";
   updateDisplay();
 }
 
-function applyPower(power) {
-  if (!expression) expression = "Ans";
-
-  expression = `(${expression})^${power}`;
-  justCalculated = false;
+function backspace() {
+  expression = expression.slice(0, -1);
   updateDisplay();
 }
 
@@ -213,268 +125,238 @@ function toggleSign() {
   } else {
     expression = `-(${expression})`;
   }
-
-  justCalculated = false;
   updateDisplay();
 }
 
-function updateSecondFunctions() {
-  const labels = {
-    sin: ["sin", "sin⁻¹"],
-    cos: ["cos", "cos⁻¹"],
-    tan: ["tan", "tan⁻¹"],
-    sinh: ["sinh", "sinh⁻¹"],
-    cosh: ["cosh", "cosh⁻¹"],
-    tanh: ["tanh", "tanh⁻¹"],
-    exp: ["eˣ", "ln"],
-    "ten-power": ["10ˣ", "log"],
-    ln: ["ln", "eˣ"],
-    log: ["log₁₀", "10ˣ"],
-    sqrt: ["²√x", "x²"]
-  };
+function calculateResult() {
+  if (!expression.trim()) return;
 
-  for (const [action, names] of Object.entries(labels)) {
-    const button = document.querySelector(`[data-action="${action}"]`);
-    if (button) button.textContent = names[secondMode ? 1 : 0];
+  try {
+    const result = calculate(expression);
+
+    if (typeof result === "number" && !Number.isFinite(result)) {
+      throw new Error("Ungültiges Ergebnis");
+    }
+
+    lastAnswer = result;
+    expression = String(result);
+    resultDisplay.textContent = formatNumber(result);
+    expressionDisplay.textContent = "Ergebnis";
+    messageDisplay.textContent = "Berechnet";
+    updateDisplay();
+    expressionDisplay.textContent = "Ergebnis";
+  } catch (error) {
+    resultDisplay.textContent = "Fehler";
+    messageDisplay.textContent = "Bitte Eingabe prüfen";
   }
 }
 
-function handleAction(action) {
+function toggleAngleMode() {
+  angleMode = angleMode === "DEG" ? "RAD" : "DEG";
+  updateDisplay();
+  messageDisplay.textContent =
+    angleMode === "DEG" ? "Grad-Modus" : "Bogenmaß-Modus";
+}
+
+function toggleSecondMode() {
+  secondMode = !secondMode;
+
+  document.querySelectorAll('[data-action="sin"], [data-action="cos"], [data-action="tan"]')
+    .forEach(button => {
+      const normal = button.dataset.action;
+      const inverse = normal === "sin" ? "sin⁻¹"
+        : normal === "cos" ? "cos⁻¹"
+        : "tan⁻¹";
+
+      button.textContent = secondMode ? inverse : normal;
+    });
+
+  messageDisplay.textContent = secondMode
+    ? "Zweitfunktionen aktiviert"
+    : "Zweitfunktionen deaktiviert";
+}
+
+function insertTrigFunction(name) {
+  const functionName = secondMode
+    ? { sin: "asin", cos: "acos", tan: "atan" }[name]
+    : name;
+
+  insert(functionName + "(");
+}
+
+function getCurrentValue() {
+  try {
+    return calculate(expression);
+  } catch {
+    return null;
+  }
+}
+
+function memoryAction(action) {
+  if (action === "memory-clear") {
+    memory = 0;
+  }
+
+  if (action === "memory-recall") {
+    insert(String(memory));
+  }
+
+  if (action === "memory-add" || action === "memory-subtract") {
+    const current = getCurrentValue();
+
+    if (current === null || typeof current !== "number") {
+      messageDisplay.textContent = "Keine gültige Zahl";
+      return;
+    }
+
+    memory += action === "memory-add" ? current : -current;
+  }
+
+  updateDisplay();
+  messageDisplay.textContent = memory === 0 ? "Speicher leer" : "Speicher aktualisiert";
+}
+
+function openFractionEditor() {
+  const modal = document.getElementById("fraction-modal");
+  modal.hidden = false;
+
+  document.getElementById("fraction-numerator").value = "";
+  document.getElementById("fraction-denominator").value = "";
+
+  document.getElementById("fraction-numerator").focus();
+}
+
+function closeFractionEditor() {
+  document.getElementById("fraction-modal").hidden = true;
+}
+
+function insertFraction() {
+  const numerator = document.getElementById("fraction-numerator").value.trim();
+  const denominator = document.getElementById("fraction-denominator").value.trim();
+
+  if (!numerator || !denominator) {
+    messageDisplay.textContent = "Zähler und Nenner eingeben";
+    return;
+  }
+
+  try {
+    const top = calculate(numerator);
+    const bottom = calculate(denominator);
+
+    if (Number(bottom) === 0) {
+      messageDisplay.textContent = "Nenner darf nicht 0 sein";
+      return;
+    }
+
+    expression += `((${top})/(${bottom}))`;
+    closeFractionEditor();
+    updateDisplay();
+    messageDisplay.textContent = "Bruch eingefügt";
+  } catch {
+    messageDisplay.textContent = "Bruch bitte prüfen";
+  }
+}
+
+keys.addEventListener("click", event => {
+  const button = event.target.closest("button");
+  if (!button) return;
+
+  if (button.dataset.insert !== undefined) {
+    insert(button.dataset.insert);
+    return;
+  }
+
+  const action = button.dataset.action;
+
   switch (action) {
     case "clear":
-      expression = "";
-      justCalculated = false;
-      updateDisplay();
+      clearAll();
       break;
 
-    case "equals":
-      calculate();
-      break;
-
-    case "decimal":
-      insert(".");
+    case "backspace":
+      backspace();
       break;
 
     case "sign":
       toggleSign();
       break;
 
-    case "percent":
-      if (expression) expression = `(${expression})/100`;
-      updateDisplay();
-      break;
-
-    case "parenthesis":
-      break;
-
-    case "second":
-      secondMode = !secondMode;
-      document.querySelector('[data-action="second"]')
-        .classList.toggle("second-active", secondMode);
-      updateSecondFunctions();
-      break;
-
-    case "square":
-      applyPower("2");
-      break;
-
-    case "cube":
-      applyPower("3");
-      break;
-
-    case "power":
-      if (!expression) expression = "Ans";
-      expression += "^(";
-      justCalculated = false;
-      updateDisplay();
-      break;
-
-    case "exp":
-      applyUnaryFunction(secondMode ? "ln" : "exp");
-      break;
-
-    case "ten-power":
-      if (secondMode) {
-        applyUnaryFunction("log");
-      } else {
-        if (!expression) expression = "Ans";
-        expression = `10^(${expression})`;
-        updateDisplay();
-      }
-      break;
-
-    case "reciprocal":
-      if (!expression) expression = "Ans";
-      expression = `1/(${expression})`;
-      updateDisplay();
-      break;
-
-    case "sqrt":
-      if (secondMode) {
-        applyPower("2");
-      } else {
-        applyUnaryFunction("sqrt");
-      }
-      break;
-
-    case "cbrt":
-      if (!expression) expression = "Ans";
-      expression = `cbrt(${expression})`;
-      updateDisplay();
-      break;
-
-    case "yroot": {
-      if (!expression) {
-        alert("Gib zuerst eine Zahl ein.");
-        break;
-      }
-
-      const degree = Number(prompt("Wurzelgrad eingeben (z. B. 4):", "4"));
-
-      if (!Number.isFinite(degree) || degree === 0) break;
-
-      expression = `nthRoot((${expression}),${degree})`;
-      updateDisplay();
-      break;
-    }
-
-    case "ln":
-      applyUnaryFunction(secondMode ? "exp" : "ln");
-      break;
-
-    case "log":
-      if (secondMode) {
-        if (!expression) expression = "Ans";
-        expression = `10^(${expression})`;
-        updateDisplay();
-      } else {
-        applyUnaryFunction("log");
-      }
-      break;
-
-    case "factorial":
-      if (!expression) expression = "Ans";
-      expression = `factorial(${expression})`;
-      updateDisplay();
-      break;
-
-    case "sin":
-      applyUnaryFunction(secondMode ? "asin" : "sin");
-      break;
-
-    case "cos":
-      applyUnaryFunction(secondMode ? "acos" : "cos");
-      break;
-
-    case "tan":
-      applyUnaryFunction(secondMode ? "atan" : "tan");
-      break;
-
-    case "sinh":
-      applyUnaryFunction(secondMode ? "asinh" : "sinh");
-      break;
-
-    case "cosh":
-      applyUnaryFunction(secondMode ? "acosh" : "cosh");
-      break;
-
-    case "tanh":
-      applyUnaryFunction(secondMode ? "atanh" : "tanh");
-      break;
-
-    case "constant-e":
-      insert("e");
-      break;
-
-    case "constant-pi":
-      insert("pi");
-      break;
-
-    case "ee":
-      if (!expression) expression = "1";
-      expression += "*10^(";
-      updateDisplay();
+    case "equals":
+      calculateResult();
       break;
 
     case "angle":
-      angleMode = angleMode === "DEG" ? "RAD" : "DEG";
-      updateDisplay();
+      toggleAngleMode();
       break;
 
-    case "ans":
+    case "second":
+      toggleSecondMode();
+      break;
+
+    case "sin":
+    case "cos":
+    case "tan":
+      insertTrigFunction(action);
+      break;
+
+    case "fraction":
+      openFractionEditor();
+      break;
+
+    case "answer":
       insert("Ans");
       break;
 
     case "memory-clear":
-      memory = 0;
-      updateDisplay();
-      break;
-
-    case "memory-add":
-      memory += currentValue();
-      updateDisplay();
-      break;
-
-    case "memory-subtract":
-      memory -= currentValue();
-      updateDisplay();
-      break;
-
     case "memory-recall":
-      insert(String(memory));
+    case "memory-add":
+    case "memory-subtract":
+      memoryAction(action);
       break;
   }
-}
-
-// Tasten bedienen
-document.querySelectorAll(".key").forEach(button => {
-  button.addEventListener("click", () => {
-    const action = button.dataset.action;
-    const value = button.dataset.value;
-
-    if (action === "parenthesis") {
-      insert(value);
-      return;
-    }
-
-    if (action) {
-      handleAction(action);
-      return;
-    }
-
-    if (value) {
-      const operators = {
-        "×": "*",
-        "÷": "/",
-        "−": "-"
-      };
-
-      insert(operators[value] || value);
-    }
-  });
 });
 
-// Tastatur bedienen
-document.addEventListener("keydown", event => {
-  const key = event.key;
+document.getElementById("fraction-close")
+  .addEventListener("click", closeFractionEditor);
 
-  if (/^[0-9.]$/.test(key)) {
-    insert(key);
-  } else if (["+", "-", "*", "/", "(", ")"].includes(key)) {
+document.getElementById("fraction-cancel")
+  .addEventListener("click", closeFractionEditor);
+
+document.getElementById("fraction-insert")
+  .addEventListener("click", insertFraction);
+
+document.getElementById("fraction-modal")
+  .addEventListener("click", event => {
+    if (event.target.id === "fraction-modal") {
+      closeFractionEditor();
+    }
+  });
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Enter" || event.key === "=") {
     event.preventDefault();
-    insert(key);
-  } else if (key === "Enter" || key === "=") {
-    event.preventDefault();
-    calculate();
-  } else if (key === "Backspace") {
-    expression = expression.slice(0, -1);
-    justCalculated = false;
-    updateDisplay();
-  } else if (key === "Escape") {
-    expression = "";
-    justCalculated = false;
-    updateDisplay();
+    calculateResult();
   }
+
+  if (event.key === "Escape") {
+    clearAll();
+    closeFractionEditor();
+  }
+
+  if (event.key === "Backspace") {
+    event.preventDefault();
+    backspace();
+  }
+
+  if (/^[0-9.]$/.test(event.key)) {
+    insert(event.key);
+  }
+
+  if (event.key === "+") insert("+");
+  if (event.key === "-") insert("−");
+  if (event.key === "*") insert("×");
+  if (event.key === "/") insert("÷");
+  if (event.key === "(" || event.key === ")") insert(event.key);
 });
 
 updateDisplay();

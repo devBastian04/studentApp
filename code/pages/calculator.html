@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#090d18">
   <title>Wissenschaftlicher Taschenrechner</title>
 
   <link rel="stylesheet" href="../src/style/helpers/reset.css">
@@ -14,76 +14,133 @@
   <script src="https://cdn.jsdelivr.net/npm/mathjs@14.8.1/lib/browser/math.js"></script>
   <script src="../src/js/script.js" defer></script>
 </head>
-
 <body class="calculator-page">
-  <main class="calculator">
+
+  <main class="calculator-shell">
+    <header class="calculator-header">
+      <a class="back-link" href="./dashboard.html">← Übersicht</a>
+      <div>
+        <p class="eyebrow">SCHÜLER APP</p>
+        <h1>Wissenschaftlicher Rechner</h1>
+      </div>
+      <div class="header-status">
+        <span class="status-dot"></span>
+        <span>SCI</span>
+      </div>
+    </header>
+
     <section class="calculator-display">
       <div class="display-top">
         <span id="angle-mode">DEG</span>
         <span id="memory-indicator"></span>
       </div>
-
-      <div id="calculator-expression" class="calculator-expression"></div>
-      <div id="calculator-display" class="calculator-result">0</div>
+      <div id="calculator-expression" class="expression-display"></div>
+      <div id="calculator-result" class="result-display">0</div>
+      <div id="calculator-message" class="display-message">Bereit</div>
     </section>
 
-    <section class="calculator-keys" aria-label="Wissenschaftlicher Taschenrechner">
+    <section class="calculator-tools">
+      <div class="tools-heading">
+        <span>WISSENSCHAFTLICHE FUNKTIONEN</span>
+        <span>iPad-optimiert</span>
+      </div>
 
-      <button class="key scientific" data-action="parenthesis" data-value="(">(</button>
-      <button class="key scientific" data-action="parenthesis" data-value=")">)</button>
-      <button class="key scientific" data-action="memory-clear">mc</button>
-      <button class="key scientific" data-action="memory-add">m+</button>
-      <button class="key scientific" data-action="memory-subtract">m-</button>
-      <button class="key scientific" data-action="memory-recall">mr</button>
-      <button class="key function" data-action="clear">AC</button>
-      <button class="key function" data-action="sign">+/−</button>
-      <button class="key function" data-action="percent">%</button>
-      <button class="key operator" data-value="÷">÷</button>
+      <div class="calculator-keys" id="calculator-keys">
+        <button class="key key-memory" data-action="memory-clear">MC</button>
+        <button class="key key-memory" data-action="memory-recall">MR</button>
+        <button class="key key-memory" data-action="memory-add">M+</button>
+        <button class="key key-memory" data-action="memory-subtract">M−</button>
+        <button class="key key-clear" data-action="clear">AC</button>
+        <button class="key key-function" data-action="sign">+/−</button>
+        <button class="key key-function" data-insert="%">%</button>
+        <button class="key key-operator" data-insert="÷">÷</button>
 
-      <button class="key scientific" data-action="second">2nd</button>
-      <button class="key scientific" data-action="square">x²</button>
-      <button class="key scientific" data-action="cube">x³</button>
-      <button class="key scientific" data-action="power">xʸ</button>
-      <button class="key scientific" data-action="exp">eˣ</button>
-      <button class="key scientific" data-action="ten-power">10ˣ</button>
-      <button class="key number" data-value="7">7</button>
-      <button class="key number" data-value="8">8</button>
-      <button class="key number" data-value="9">9</button>
-      <button class="key operator" data-value="×">×</button>
+        <button class="key key-function" data-insert="^2">x²</button>
+        <button class="key key-function" data-insert="^3">x³</button>
+        <button class="key key-function" data-insert="^">xʸ</button>
+        <button class="key key-function" data-insert="sqrt(">√x</button>
+        <button class="key key-function" data-insert="cbrt(">∛x</button>
+        <button class="key key-function" data-insert="nthRoot(">ⁿ√x</button>
+        <button class="key key-function" data-insert="ln(">ln</button>
+        <button class="key key-operator" data-insert="×">×</button>
 
-      <button class="key scientific" data-action="reciprocal">¹⁄ₓ</button>
-      <button class="key scientific" data-action="sqrt">²√x</button>
-      <button class="key scientific" data-action="cbrt">³√x</button>
-      <button class="key scientific" data-action="yroot">ʸ√x</button>
-      <button class="key scientific" data-action="ln">ln</button>
-      <button class="key scientific" data-action="log">log₁₀</button>
-      <button class="key number" data-value="4">4</button>
-      <button class="key number" data-value="5">5</button>
-      <button class="key number" data-value="6">6</button>
-      <button class="key operator" data-value="−">−</button>
+        <button class="key key-function" data-insert="log10(">log</button>
+        <button class="key key-function" data-insert="10^(">10ˣ</button>
+        <button class="key key-function" data-insert="exp(">eˣ</button>
+        <button class="key key-function" data-insert="1/(">1/x</button>
+        <button class="key key-function" data-action="sin">sin</button>
+        <button class="key key-function" data-action="cos">cos</button>
+        <button class="key key-function" data-action="tan">tan</button>
+        <button class="key key-operator" data-insert="−">−</button>
 
-      <button class="key scientific" data-action="factorial">x!</button>
-      <button class="key scientific" data-action="sin">sin</button>
-      <button class="key scientific" data-action="cos">cos</button>
-      <button class="key scientific" data-action="tan">tan</button>
-      <button class="key scientific" data-action="constant-e">e</button>
-      <button class="key scientific" data-action="ee">EE</button>
-      <button class="key number" data-value="1">1</button>
-      <button class="key number" data-value="2">2</button>
-      <button class="key number" data-value="3">3</button>
-      <button class="key operator" data-value="+">+</button>
+        <button class="key key-function" data-insert="sinh(">sinh</button>
+        <button class="key key-function" data-insert="cosh(">cosh</button>
+        <button class="key key-function" data-insert="tanh(">tanh</button>
+        <button class="key key-function" data-insert="(">(</button>
+        <button class="key key-function" data-insert=")">)</button>
+        <button class="key key-function" data-insert="pi">π</button>
+        <button class="key key-function" data-insert="e">e</button>
+        <button class="key key-operator" data-insert="+">+</button>
 
-      <button class="key scientific" data-action="angle">Rad</button>
-      <button class="key scientific" data-action="sinh">sinh</button>
-      <button class="key scientific" data-action="cosh">cosh</button>
-      <button class="key scientific" data-action="tanh">tanh</button>
-      <button class="key scientific" data-action="constant-pi">π</button>
-      <button class="key scientific" data-action="ans">Ans</button>
-      <button class="key number zero" data-value="0">0</button>
-      <button class="key number" data-action="decimal">,</button>
-      <button class="key operator equals" data-action="equals">=</button>
+        <button class="key key-function" data-insert="!">x!</button>
+        <button class="key key-fraction" data-action="fraction">a/b</button>
+        <button class="key key-function" data-insert="Ans">Ans</button>
+        <button class="key key-number" data-insert="7">7</button>
+        <button class="key key-number" data-insert="8">8</button>
+        <button class="key key-number" data-insert="9">9</button>
+        <button class="key key-function" data-action="angle">DEG</button>
+        <button class="key key-function" data-action="backspace">⌫</button>
 
+        <button class="key key-number" data-insert="4">4</button>
+        <button class="key key-number" data-insert="5">5</button>
+        <button class="key key-number" data-insert="6">6</button>
+        <button class="key key-number" data-insert="1">1</button>
+        <button class="key key-number" data-insert="2">2</button>
+        <button class="key key-number" data-insert="3">3</button>
+        <button class="key key-number key-zero" data-insert="0">0</button>
+        <button class="key key-function" data-insert=".">,</button>
+
+        <button class="key key-function" data-action="second">2nd</button>
+        <button class="key key-function" data-action="answer">Ans</button>
+        <button class="key key-function" data-insert="*10^">EE</button>
+        <button class="key key-equals" data-action="equals">=</button>
+      </div>
     </section>
+
+    <footer class="calculator-footer">
+      <span>Schüler App</span>
+      <span>Wissenschaftlicher Taschenrechner</span>
+    </footer>
   </main>
+
+  <div class="modal-backdrop" id="fraction-modal" hidden>
+    <section class="fraction-dialog" role="dialog" aria-modal="true" aria-labelledby="fraction-title">
+      <div class="modal-heading">
+        <div>
+          <p class="eyebrow">BRUCHRECHNUNG</p>
+          <h2 id="fraction-title">Bruch einfügen</h2>
+        </div>
+        <button class="modal-close" id="fraction-close" aria-label="Schließen">×</button>
+      </div>
+
+      <label for="fraction-numerator">Zähler</label>
+      <input id="fraction-numerator" type="text" inputmode="decimal" placeholder="z. B. 3">
+
+      <div class="fraction-line"></div>
+
+      <label for="fraction-denominator">Nenner</label>
+      <input id="fraction-denominator" type="text" inputmode="decimal" placeholder="z. B. 4">
+
+      <div class="fraction-preview">
+        Der Bruch wird als Rechnung eingefügt: Zähler ÷ Nenner
+      </div>
+
+      <div class="modal-actions">
+        <button class="modal-button cancel-button" id="fraction-cancel">Abbrechen</button>
+        <button class="modal-button insert-button" id="fraction-insert">Einfügen</button>
+      </div>
+    </section>
+  </div>
+
 </body>
 </html>
